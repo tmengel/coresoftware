@@ -397,11 +397,13 @@ int SubtractTowersRhov1::process_event(PHCompositeNode *topNode)
       double UE = rho_val * cosh(eta) * w;
       if ( m_rho_method == TowerRho::MULT )
       {
-        double eT = raw_E / cosh(eta);
-        if ( eT > MULT_THRES_VAL * rho_val * w )
-        {
-          UE = 0;
-        }
+        
+        // double eT = raw_E / cosh(eta);
+        // this isn't used
+        // if ( eT > MULT_THRES_VAL * rho_val * w )
+        // {
+          // UE = 0;
+        // }
       }
       else if ( m_rho_method == TowerRho::AREA )
       {
