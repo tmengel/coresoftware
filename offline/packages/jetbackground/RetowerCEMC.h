@@ -18,6 +18,10 @@ class RetowerCEMC : public SubsysReco
 
   void SetEnergyDistribution(int val) { _weighted_energy_distribution = val; }
   void set_frac_cut(double frac_cut) { _frac_cut = frac_cut; }
+  // flag a retowered tower whose whole area is masked as bad in every eta ring. Off by default: the comparison
+  // (dead fraction > frac_cut) then depends for frac_cut = 1 on the rounding of the area sums, and in 13 of the 24
+  // rings a fully masked tower stays good, with zero energy and dead fraction 1
+  void set_mask_fully_dead(bool on) { _mask_fully_dead = on; }
   void set_do_rescale(bool do_rescale) { _do_rescale = do_rescale; }
   void set_towerinfo(bool use_towerinfo) { m_use_towerinfo = use_towerinfo; }
   void set_towerNodePrefix(const std::string &prefix)
@@ -35,6 +39,7 @@ class RetowerCEMC : public SubsysReco
   int _weighted_energy_distribution{1};
   double _frac_cut{1};
   bool _do_rescale{false};
+  bool _mask_fully_dead{false};
   bool m_use_towerinfo{false};
   std::string m_towerNodePrefix{"TOWERINFO_CALIB"};
 
@@ -55,7 +60,6 @@ class RetowerCEMC : public SubsysReco
   int rawtower_status[neta_emcal][nphi_emcal]{{0}};
 
   std::string EMTowerName;
-  std::string IHTowerName;
   std::string EMRetowerName;
 };
 
